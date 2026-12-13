@@ -605,12 +605,14 @@ public class JsonObject extends JsonValue implements Iterable<Member> {
      * member's value does not represent a JSON string, an exception is thrown.
      *
      * @param name         the name of the member whose value is to be returned
-     * @param defaultValue the value to be returned if the requested member is missing
+     * @param defaultValue the value to be returned if the requested member is missing, expected to
+     *                     be non-null; to get <code>null</code> for a missing member, use
+     *                     <code>get(name)</code> instead
      * @return the value of the last member with the specified name, or the given default value if
      * this object does not contain a member with that name
      */
-    @Nullable
-    public String getString(@NotNull String name, @Nullable String defaultValue) {
+    @NotNull
+    public String getString(@NotNull String name, @NotNull String defaultValue) {
         JsonValue value = get(name);
         return value != null ? value.asString() : defaultValue;
     }
